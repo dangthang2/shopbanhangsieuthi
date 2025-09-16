@@ -45,6 +45,7 @@ const AdminHomeScreen: React.FC<AdminScreenProps> = ({ navigation, user, setLogg
         <Button title="🚪 Đăng xuất" onPress={handleLogout} color="red" />
       </View>
     </View>
+    
   );
 };
 

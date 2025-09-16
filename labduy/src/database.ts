@@ -583,6 +583,32 @@ export const getProductQuantity = async (
     return 0
   }
 };
+export const getOrderStatsByDate = async (
+  db: SQLiteDatabase,
+  date: string
+): Promise<{ totalOrders: number; totalAmount: number }> => {
+  try {
+    const query = `
+      SELECT COUNT(*) as totalOrders, 
+             IFNULL(SUM(totalAmount), 0) as totalAmount
+      FROM orders
+      WHERE DATE(createdAt) = DATE(?)
+    `;
+    const results = await db.executeSql(query, [date]);
+
+    if (results[0].rows.length > 0) {
+      const row = results[0].rows.item(0);
+      return {
+        totalOrders: row.totalOrders,
+        totalAmount: row.totalAmount,
+      };
+    }
+    return { totalOrders: 0, totalAmount: 0 };
+  } catch (error) {
+    console.error("Error in getOrderStatsByDate:", error);
+    return { totalOrders: 0, totalAmount: 0 };
+  }
+};
 
 
 export const deleteComment = async (db: SQLiteDatabase, id: number) => {
